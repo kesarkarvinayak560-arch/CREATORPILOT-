@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "Goal": {
+      "enum": [
+        "grow",
+        "earn"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "Platform": {
+      "enum": [
+        "youtube",
+        "youtube_shorts",
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "title": "Platform",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Who the creator is: drives every recommendation.",
+  "properties": {
+    "analytics_connected": {
+      "default": false,
+      "title": "Analytics Connected",
+      "type": "boolean"
+    },
+    "brief_time": {
+      "default": "07:00",
+      "pattern": "^\\d{2}:\\d{2}$",
+      "title": "Brief Time",
+      "type": "string"
+    },
+    "channel_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel Id"
+    },
+    "goal": {
+      "$ref": "#/$defs/Goal",
+      "default": "grow"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "language": {
+      "default": "English",
+      "title": "Language",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "niche": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Niche",
+      "type": "string"
+    },
+    "platforms": {
+      "items": {
+        "$ref": "#/$defs/Platform"
+      },
+      "title": "Platforms",
+      "type": "array"
+    },
+    "region": {
+      "default": "US",
+      "title": "Region",
+      "type": "string"
+    },
+    "subscribers": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subscribers"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "niche"
+  ],
+  "title": "CreatorProfile",
+  "type": "object"
+}

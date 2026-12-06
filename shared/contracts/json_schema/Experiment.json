@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "ExperimentStatus": {
+      "enum": [
+        "draft",
+        "running",
+        "stopped",
+        "decided"
+      ],
+      "title": "ExperimentStatus",
+      "type": "string"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "conversions": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Conversions",
+          "type": "integer"
+        },
+        "impressions": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Impressions",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "title": "Variant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "title",
+      "title": "Kind",
+      "type": "string"
+    },
+    "metric": {
+      "default": "ctr",
+      "title": "Metric",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "status": {
+      "$ref": "#/$defs/ExperimentStatus",
+      "default": "draft"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/Variant"
+      },
+      "minItems": 2,
+      "title": "Variants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "variants"
+  ],
+  "title": "Experiment",
+  "type": "object"
+}

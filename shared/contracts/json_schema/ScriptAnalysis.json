@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "DropOffSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "end_s": {
+          "minimum": 0,
+          "title": "End S",
+          "type": "number"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fix"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "#/$defs/Risk"
+        },
+        "start_s": {
+          "minimum": 0,
+          "title": "Start S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_s",
+        "end_s",
+        "risk",
+        "reason"
+      ],
+      "title": "DropOffSegment",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "minimum": 0,
+          "title": "At S",
+          "type": "number"
+        },
+        "priority": {
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_s",
+        "text",
+        "priority"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "Risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Risk",
+      "type": "string"
+    },
+    "ScorePart": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "score"
+      ],
+      "title": "ScorePart",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pre-production check on a script: cheaper and faster than a full video review.",
+  "properties": {
+    "breakdown": {
+      "items": {
+        "$ref": "#/$defs/ScorePart"
+      },
+      "title": "Breakdown",
+      "type": "array"
+    },
+    "estimated_duration_s": {
+      "minimum": 0,
+      "title": "Estimated Duration S",
+      "type": "number"
+    },
+    "fixes": {
+      "items": {
+        "$ref": "#/$defs/Fix"
+      },
+      "title": "Fixes",
+      "type": "array"
+    },
+    "hook_rewrite": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hook Rewrite"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "overall_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Overall Score",
+      "type": "integer"
+    },
+    "predicted_dropoff": {
+      "items": {
+        "$ref": "#/$defs/DropOffSegment"
+      },
+      "title": "Predicted Dropoff",
+      "type": "array"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "word_count": {
+      "minimum": 0,
+      "title": "Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "word_count",
+    "estimated_duration_s",
+    "overall_score",
+    "breakdown"
+  ],
+  "title": "ScriptAnalysis",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+@base = http://localhost:8000/api/v1
+
+### Modules available in this deployment
+GET {{base}}/health/modules
+
+### Script check
+POST {{base}}/analysis/script-check
+Content-Type: application/json
+
+{"script": "Did you know most people overspend in Goa by day two? Here is how to avoid it. First, book the train early. Second, stay in the north. Finally, eat local.", "title": "Goa on 5k"}
+
+### Title variants
+POST {{base}}/packaging/titles
+Content-Type: application/json
+
+{"topic": "Goa on a budget", "k": 12}
+
+### Growth plan
+GET {{base}}/growth-plan
+
+### Ask the assistant
+POST {{base}}/assistant/ask
+Content-Type: application/json
+
+{"question": "What should I post this week?"}

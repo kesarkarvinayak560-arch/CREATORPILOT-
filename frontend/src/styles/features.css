@@ -1,0 +1,32 @@
+/* Styles for the feature screens that Tailwind utilities do not cover. */
+
+.cp-timeline {
+  display: flex;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.cp-timeline > span {
+  height: 100%;
+}
+
+.cp-risk-high { background: var(--color-bad, #d64545); }
+.cp-risk-medium { background: var(--color-warn, #c27c0e); }
+.cp-risk-low { background: var(--color-good, #1f9d55); }
+
+.cp-phone {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 220px;
+  border-radius: 18px;
+  background: #111;
+  color: #fff;
+}
+
+.cp-chat-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

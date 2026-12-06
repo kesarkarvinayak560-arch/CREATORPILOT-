@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "AudienceSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sample_comments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sample Comments",
+          "type": "array"
+        },
+        "share": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "share",
+        "description"
+      ],
+      "title": "AudienceSegment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Interpreted comment and engagement signals for a video or channel.",
+  "properties": {
+    "comment_count": {
+      "minimum": 0,
+      "title": "Comment Count",
+      "type": "integer"
+    },
+    "engagement_rate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Engagement Rate"
+    },
+    "format_preferences": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Format Preferences",
+      "type": "object"
+    },
+    "interests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Interests",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Questions",
+      "type": "array"
+    },
+    "requests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Requests",
+      "type": "array"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/AudienceSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "sentiment": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Sentiment",
+      "type": "number"
+    }
+  },
+  "required": [
+    "comment_count",
+    "sentiment"
+  ],
+  "title": "AudienceInsights",
+  "type": "object"
+}

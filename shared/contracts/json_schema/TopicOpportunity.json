@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Signal": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/SignalLevel"
+        },
+        "value": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "SignalLevel": {
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "title": "SignalLevel",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A ranked video idea. Demand is estimated from proxies, so treat it as directional.",
+  "properties": {
+    "competition": {
+      "$ref": "#/$defs/Signal"
+    },
+    "demand": {
+      "$ref": "#/$defs/Signal"
+    },
+    "earning": {
+      "$ref": "#/$defs/Signal"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Score",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "why": {
+      "title": "Why",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "why",
+    "demand",
+    "competition",
+    "earning",
+    "score"
+  ],
+  "title": "TopicOpportunity",
+  "type": "object"
+}

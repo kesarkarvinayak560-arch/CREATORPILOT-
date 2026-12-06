@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "ThumbnailCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(pass|warn|fail)$",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "status",
+        "detail"
+      ],
+      "title": "ThumbnailCheck",
+      "type": "object"
+    },
+    "TitleAngle": {
+      "enum": [
+        "curiosity",
+        "benefit",
+        "number",
+        "question",
+        "contrarian",
+        "how_to",
+        "story"
+      ],
+      "title": "TitleAngle",
+      "type": "string"
+    },
+    "TitleVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "$ref": "#/$defs/TitleAngle"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "angle",
+        "score"
+      ],
+      "title": "TitleVariant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Title variants, thumbnail checks and platform fit. A quality check, not a CTR forecast.",
+  "properties": {
+    "alignment": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Alignment"
+    },
+    "platform_fit": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Platform Fit",
+      "type": "object"
+    },
+    "thumbnail_checks": {
+      "items": {
+        "$ref": "#/$defs/ThumbnailCheck"
+      },
+      "title": "Thumbnail Checks",
+      "type": "array"
+    },
+    "thumbnail_score": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Thumbnail Score"
+    },
+    "titles": {
+      "items": {
+        "$ref": "#/$defs/TitleVariant"
+      },
+      "title": "Titles",
+      "type": "array"
+    }
+  },
+  "required": [
+    "titles"
+  ],
+  "title": "PackagingReport",
+  "type": "object"
+}

@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "estimated_duration_s": {
+      "minimum": 0,
+      "title": "Estimated Duration S",
+      "type": "number"
+    },
+    "has_early_hook": {
+      "title": "Has Early Hook",
+      "type": "boolean"
+    },
+    "has_greeting_fluff": {
+      "title": "Has Greeting Fluff",
+      "type": "boolean"
+    },
+    "hook_excerpt": {
+      "default": "",
+      "title": "Hook Excerpt",
+      "type": "string"
+    },
+    "niche": {
+      "default": "Creator education",
+      "title": "Niche",
+      "type": "string"
+    },
+    "payoff_in_last_quarter": {
+      "default": false,
+      "title": "Payoff In Last Quarter",
+      "type": "boolean"
+    },
+    "repetition_ratio": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Repetition Ratio",
+      "type": "number"
+    },
+    "section_word_counts": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Section Word Counts",
+      "type": "array"
+    },
+    "sentence_count": {
+      "minimum": 0,
+      "title": "Sentence Count",
+      "type": "integer"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "title_overlap_ratio": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Title Overlap Ratio",
+      "type": "number"
+    },
+    "word_count": {
+      "minimum": 0,
+      "title": "Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "word_count",
+    "estimated_duration_s",
+    "sentence_count",
+    "has_early_hook",
+    "has_greeting_fluff",
+    "title_overlap_ratio",
+    "repetition_ratio"
+  ],
+  "title": "ScriptFeatures",
+  "type": "object"
+}

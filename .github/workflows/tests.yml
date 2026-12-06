@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: offline
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+          pip install -e ./ml-engine || true
+      - name: Backend tests
+        run: pytest -q
+      - name: Cross-module tests (separate run: tests/ and backend/tests are both packages named tests)
+        run: pytest -q tests
+      - name: Shared contracts and LLM gateway
+        run: pytest -q shared/tests llm_gateway/tests
+      - name: Intelligence modules
+        run: pytest -q intelligence
+      - name: Recommendation engine
+        run: pytest -q recommendation-engine/tests
+      - name: ML engine
+        run: pytest -q ml-engine/tests

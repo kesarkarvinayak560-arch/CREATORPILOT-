@@ -1,0 +1,39 @@
+# Staging overlay: docker compose -f docker-compose.yml -f infrastructure/deployment/staging/compose.yml up -d --build
+services:
+  api:
+    profiles: []
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    env_file: [infrastructure/deployment/staging/.env]
+    environment:
+      APP_ENV: production
+      CELERY_BROKER_URL: redis://cache:6379/1
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    env_file: [infrastructure/deployment/staging/.env]
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-creatorpilot}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-creatorpilot}
+      REDIS_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+    depends_on: [db, cache]
+  render:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/render.Dockerfile
+    env_file: [infrastructure/deployment/staging/.env]
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-creatorpilot}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-creatorpilot}
+      CELERY_BROKER_URL: redis://cache:6379/1
+    depends_on: [db, cache]
+  cache:
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./infrastructure/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+  db:
+    volumes:
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro

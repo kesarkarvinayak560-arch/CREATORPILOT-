@@ -1,0 +1,52 @@
+# Production overlay: same services as staging, more replicas, restart always,
+# and no published database / cache ports.
+services:
+  api:
+    profiles: []
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    env_file: [infrastructure/deployment/production/.env]
+    environment:
+      APP_ENV: production
+      CELERY_BROKER_URL: redis://cache:6379/1
+    restart: always
+    deploy:
+      replicas: 2
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    env_file: [infrastructure/deployment/production/.env]
+    environment:
+      APP_ENV: production
+      CELERY_BROKER_URL: redis://cache:6379/1
+    restart: always
+    deploy:
+      replicas: 2
+  render:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/render.Dockerfile
+    env_file: [infrastructure/deployment/production/.env]
+    environment:
+      APP_ENV: production
+      CELERY_BROKER_URL: redis://cache:6379/1
+    restart: always
+  web:
+    profiles: []
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    restart: always
+  db:
+    ports: !reset []
+    restart: always
+    volumes:
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+  cache:
+    ports: !reset []
+    restart: always
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./infrastructure/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro

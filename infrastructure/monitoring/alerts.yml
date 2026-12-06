@@ -1,0 +1,21 @@
+groups:
+  - name: creatorpilot
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: "CreatorPilot API is not answering /health"
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 10m
+        labels: { severity: warn }
+        annotations:
+          summary: "Redis above 90% of maxmemory: cache evictions will rise"
+      - alert: PostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) > 80
+        for: 5m
+        labels: { severity: warn }
+        annotations:
+          summary: "Postgres connections above 80"

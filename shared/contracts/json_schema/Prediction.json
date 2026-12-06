@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "ResultLabel": {
+      "description": "Whether a number is a model estimate or a measured fact.",
+      "enum": [
+        "predicted",
+        "actual"
+      ],
+      "title": "ResultLabel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A model output, kept so it can be compared with the real outcome later.",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "explanation": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Explanation",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "label": {
+      "$ref": "#/$defs/ResultLabel",
+      "default": "predicted"
+    },
+    "lower": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lower"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "upper": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Upper"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    },
+    "video_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Video Id"
+    }
+  },
+  "required": [
+    "id",
+    "model_id",
+    "model_version",
+    "value",
+    "created_at"
+  ],
+  "title": "Prediction",
+  "type": "object"
+}

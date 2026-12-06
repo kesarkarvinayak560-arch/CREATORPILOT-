@@ -1,0 +1,16 @@
+[
+  {
+    "channel": {"name": "Backpack Bharat", "subscribers": 8000},
+    "videos": [
+      {"title": "Goa in Rs 3000 (yes really)", "views": 41000, "published_at": "2026-11-20T12:30:00+00:00", "duration_seconds": 640},
+      {"title": "Hampi on a student budget", "views": 6200, "published_at": "2026-11-06T12:30:00+00:00", "duration_seconds": 720}
+    ]
+  },
+  {
+    "channel": {"name": "Wander Cheap", "subscribers": 54000},
+    "videos": [
+      {"title": "7 Goa money mistakes", "views": 23000, "published_at": "2026-11-28T13:00:00+00:00", "duration_seconds": 540},
+      {"title": "Is Goa still cheap in 2026?", "views": 19000, "published_at": "2026-11-14T13:00:00+00:00", "duration_seconds": 600}
+    ]
+  }
+]

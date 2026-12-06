@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "best_posting_hours": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Best Posting Hours",
+      "type": "array"
+    },
+    "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "median_views": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Median Views"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "subscribers": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subscribers"
+    },
+    "top_formats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Top Formats",
+      "type": "array"
+    },
+    "uploads_per_week": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uploads Per Week"
+    }
+  },
+  "required": [
+    "channel_id",
+    "name"
+  ],
+  "title": "CompetitorChannel",
+  "type": "object"
+}

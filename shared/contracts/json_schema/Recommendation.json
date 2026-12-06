@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "Module": {
+      "enum": [
+        "content",
+        "audience",
+        "competitor",
+        "packaging",
+        "retention",
+        "repurposing",
+        "creator_radar",
+        "assistant"
+      ],
+      "title": "Module",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One ranked action. ``why`` must cite the evidence; generic advice is not allowed.",
+  "properties": {
+    "at_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "At S"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string"
+    },
+    "module": {
+      "$ref": "#/$defs/Module"
+    },
+    "priority": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Priority",
+      "type": "number"
+    },
+    "text": {
+      "minLength": 3,
+      "title": "Text",
+      "type": "string"
+    },
+    "why": {
+      "minLength": 3,
+      "title": "Why",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "module",
+    "kind",
+    "text",
+    "why",
+    "priority"
+  ],
+  "title": "Recommendation",
+  "type": "object"
+}

@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "JobKind": {
+      "enum": [
+        "video_analysis",
+        "script_analysis",
+        "repurposing",
+        "render",
+        "publish",
+        "analytics_sync",
+        "outcome_tracking",
+        "topic_refresh"
+      ],
+      "title": "JobKind",
+      "type": "string"
+    },
+    "JobState": {
+      "enum": [
+        "queued",
+        "processing",
+        "complete",
+        "failed",
+        "cancelled"
+      ],
+      "title": "JobState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/JobKind"
+    },
+    "message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message"
+    },
+    "progress": {
+      "default": 0.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Progress",
+      "type": "number"
+    },
+    "state": {
+      "$ref": "#/$defs/JobState"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "state",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "JobStatus",
+  "type": "object"
+}

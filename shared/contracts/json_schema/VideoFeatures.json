@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "TranscriptSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "end_seconds": {
+          "minimum": 0,
+          "title": "End Seconds",
+          "type": "number"
+        },
+        "start_seconds": {
+          "minimum": 0,
+          "title": "Start Seconds",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_seconds",
+        "end_seconds",
+        "text"
+      ],
+      "title": "TranscriptSegment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "audio_rms_windows": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Audio Rms Windows",
+      "type": "array"
+    },
+    "duration_seconds": {
+      "minimum": 0,
+      "title": "Duration Seconds",
+      "type": "number"
+    },
+    "fps": {
+      "minimum": 0,
+      "title": "Fps",
+      "type": "number"
+    },
+    "has_audio": {
+      "title": "Has Audio",
+      "type": "boolean"
+    },
+    "height": {
+      "minimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "niche": {
+      "default": "Creator education",
+      "title": "Niche",
+      "type": "string"
+    },
+    "peak_windows": {
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Peak Windows",
+      "type": "array"
+    },
+    "silence_ratio": {
+      "default": 0.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Silence Ratio",
+      "type": "number"
+    },
+    "static_stretch_windows": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Static Stretch Windows",
+      "type": "array"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "transcript_segments": {
+      "items": {
+        "$ref": "#/$defs/TranscriptSegment"
+      },
+      "title": "Transcript Segments",
+      "type": "array"
+    },
+    "visual_motion_windows": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Visual Motion Windows",
+      "type": "array"
+    },
+    "width": {
+      "minimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "window_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Window Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "duration_seconds",
+    "width",
+    "height",
+    "fps",
+    "has_audio",
+    "window_seconds"
+  ],
+  "title": "VideoFeatures",
+  "type": "object"
+}

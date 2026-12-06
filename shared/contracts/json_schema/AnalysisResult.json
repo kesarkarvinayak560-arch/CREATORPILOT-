@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "DropOffSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "end_s": {
+          "minimum": 0,
+          "title": "End S",
+          "type": "number"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fix"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "#/$defs/Risk"
+        },
+        "start_s": {
+          "minimum": 0,
+          "title": "Start S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_s",
+        "end_s",
+        "risk",
+        "reason"
+      ],
+      "title": "DropOffSegment",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "minimum": 0,
+          "title": "At S",
+          "type": "number"
+        },
+        "priority": {
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_s",
+        "text",
+        "priority"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "ResultLabel": {
+      "description": "Whether a number is a model estimate or a measured fact.",
+      "enum": [
+        "predicted",
+        "actual"
+      ],
+      "title": "ResultLabel",
+      "type": "string"
+    },
+    "Risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Risk",
+      "type": "string"
+    },
+    "ScorePart": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "score"
+      ],
+      "title": "ScorePart",
+      "type": "object"
+    },
+    "TimedNote": {
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "minimum": 0,
+          "title": "At S",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_s",
+        "text"
+      ],
+      "title": "TimedNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Video review: potential score with breakdown, timed review, drop-off map.",
+  "properties": {
+    "breakdown": {
+      "items": {
+        "$ref": "#/$defs/ScorePart"
+      },
+      "title": "Breakdown",
+      "type": "array"
+    },
+    "dropoff": {
+      "items": {
+        "$ref": "#/$defs/DropOffSegment"
+      },
+      "title": "Dropoff",
+      "type": "array"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "fixes": {
+      "items": {
+        "$ref": "#/$defs/Fix"
+      },
+      "title": "Fixes",
+      "type": "array"
+    },
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "label": {
+      "$ref": "#/$defs/ResultLabel",
+      "default": "predicted"
+    },
+    "overall_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Overall Score",
+      "type": "integer"
+    },
+    "strengths": {
+      "items": {
+        "$ref": "#/$defs/TimedNote"
+      },
+      "title": "Strengths",
+      "type": "array"
+    }
+  },
+  "required": [
+    "job_id",
+    "overall_score",
+    "duration_s",
+    "breakdown"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}

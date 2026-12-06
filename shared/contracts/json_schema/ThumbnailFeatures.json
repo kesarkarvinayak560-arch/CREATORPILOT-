@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "aspect_ratio": {
+      "exclusiveMinimum": 0,
+      "title": "Aspect Ratio",
+      "type": "number"
+    },
+    "bottom_right_clutter": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Bottom Right Clutter",
+      "type": "number"
+    },
+    "center_focus_ratio": {
+      "minimum": 0,
+      "title": "Center Focus Ratio",
+      "type": "number"
+    },
+    "contrast_spread": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Contrast Spread",
+      "type": "number"
+    },
+    "dark_bg_contrast": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Dark Bg Contrast",
+      "type": "number"
+    },
+    "estimated_word_load": {
+      "minimum": 0,
+      "title": "Estimated Word Load",
+      "type": "integer"
+    },
+    "face_count": {
+      "minimum": 0,
+      "title": "Face Count",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "light_bg_contrast": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Light Bg Contrast",
+      "type": "number"
+    },
+    "max_face_area_ratio": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Max Face Area Ratio",
+      "type": "number"
+    },
+    "small_readability_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Small Readability Score",
+      "type": "number"
+    },
+    "text_edge_density": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Text Edge Density",
+      "type": "number"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "width",
+    "height",
+    "aspect_ratio",
+    "contrast_spread",
+    "light_bg_contrast",
+    "dark_bg_contrast",
+    "center_focus_ratio",
+    "small_readability_score",
+    "bottom_right_clutter",
+    "face_count",
+    "max_face_area_ratio",
+    "text_edge_density",
+    "estimated_word_load"
+  ],
+  "title": "ThumbnailFeatures",
+  "type": "object"
+}

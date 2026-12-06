@@ -1,0 +1,17 @@
+{
+  "name": "creatorpilot",
+  "private": true,
+  "description": "CreatorPilot monorepo helper scripts. The web app lives in frontend/, the API in backend/.",
+  "scripts": {
+    "dev:web": "npm --prefix frontend run dev",
+    "build:web": "npm --prefix frontend run build",
+    "lint:web": "npm --prefix frontend run lint",
+    "test:web": "npm --prefix frontend test",
+    "setup:web": "npm --prefix frontend ci",
+    "dev:api": "python -m uvicorn app.main:app --app-dir backend --reload",
+    "test:api": "python -m pytest -q && python -m pytest -q tests"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
