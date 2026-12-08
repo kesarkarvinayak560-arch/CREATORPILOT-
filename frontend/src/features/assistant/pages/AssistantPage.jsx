@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { PageHeader, buttonClass } from "@/components/ui";
 import { useAsync } from "@/shared/hooks/useAsync";
 import { AssistantNav } from "../components/AssistantNav";
@@ -11,6 +12,11 @@ import { listConversations } from "../services/assistantApi";
 export function AssistantPage() {
   const chat = useAssistant();
   const history = useAsync(listConversations, { immediate: true, args: [] });
+  const reloadHistory = history.run;
+  // A first message creates a conversation; refresh "Recent" so it shows up.
+  useEffect(() => {
+    if (chat.conversationId) reloadHistory();
+  }, [chat.conversationId, reloadHistory]);
   return (
     <div className="flex flex-col gap-7">
       <PageHeader

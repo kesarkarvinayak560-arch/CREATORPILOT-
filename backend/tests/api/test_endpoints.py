@@ -433,5 +433,6 @@ def test_production_refuses_placeholder_secret_key() -> None:
 
     from app.core.config import Settings
 
+    # Ignore the developer's .env, which may already hold a real key.
     with pytest.raises(ValueError, match="SECRET_KEY"):
-        Settings(app_env="production")
+        Settings(_env_file=None, app_env="production")

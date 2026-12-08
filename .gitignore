@@ -67,6 +67,8 @@ media/
 
 # --- Model weights and training artefacts ---------------------------------
 models/
+# ...but these are source code (database tables), not weights.
+!backend/app/db/models/
 checkpoints/
 runs/
 var/
@@ -90,6 +92,12 @@ var/
 
 # --- Local storage and generated output -----------------------------------
 storage/
+# Keep the top-level storage layout (README + .gitkeep), ignore everything stored in it.
+!/storage/
+/storage/**
+!/storage/*/
+!/storage/README.md
+!/storage/*/.gitkeep
 artifacts/
 .cache/
 *.log

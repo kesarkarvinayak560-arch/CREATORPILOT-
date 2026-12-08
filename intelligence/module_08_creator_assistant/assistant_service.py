@@ -34,6 +34,11 @@ class AssistantService:
         history: Sequence[dict[str, str]] = (),
     ) -> dict[str, Any]:
         hits = Index(documents).search(question, k=6)
+        matched = bool(hits)
+        if not matched:
+            # Broad questions ("what should I make today?") share no keywords with the
+            # data, so fall back to the newest ideas and reviews instead of saying "no data".
+            hits = [(doc, 0.0) for doc in documents if doc.id != "profile"][:6]
         context = context_block(profile, hits)
 
         def fallback() -> AssistantReply:
@@ -44,8 +49,13 @@ class AssistantService:
                     follow_ups=["What should I make today?"],
                 )
             lines = [f"- {doc.text} [{i}]" for i, (doc, _s) in enumerate(hits[:3], start=1)]
+            intro = (
+                "Here is what your data says:"
+                if matched
+                else "I couldn't match that to your data exactly. Here is your latest:"
+            )
             return AssistantReply(
-                answer="Here is what your data says:\n" + "\n".join(lines),
+                answer=intro + "\n" + "\n".join(lines),
                 cited=list(range(1, min(3, len(hits)) + 1)),
             )
 

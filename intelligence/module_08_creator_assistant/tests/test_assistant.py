@@ -24,6 +24,22 @@ def test_assistant_fallback_cites_sources() -> None:
     assert out["citations"] and "Comet" in out["answer"]
 
 
+def test_broad_question_uses_latest_data_instead_of_no_data() -> None:
+    docs = documents_from(
+        profile={"name": "Orbit", "niche": "astronomy"},
+        ideas=[{"id": "i1", "title": "Comet 2026 viewing guide", "why": "Searches rising"}],
+    )
+    out = AssistantService().answer("What should I make today?", docs)
+    assert "Comet 2026" in out["answer"]
+    assert "Connect your channel" not in out["answer"]
+    assert out["citations"][0]["id"] == "idea:i1"
+
+
+def test_no_data_still_asks_to_connect() -> None:
+    out = AssistantService().answer("What should I make today?", [])
+    assert "Connect your channel" in out["answer"]
+
+
 def test_calendar_and_kit() -> None:
     ideas = [{"id": "1", "title": "A"}, {"id": "2", "title": "B"}]
     plan = build_calendar(ideas, start=date(2026, 12, 7))
